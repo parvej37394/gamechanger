@@ -1,142 +1,173 @@
-*{
+* {
     padding: 0;
     margin: 0;
     box-sizing: border-box;
-    font-family: "gilroy";
-
+    font-family: "gilroy", sans-serif;
 }
-html,body{
+
+html, body {
     height: 100%;
     width: 100%;
+    overflow: hidden; /* સ્ક્રોલબાર બંધ કરવા માટે */
 }
-#main{
-    width: 100%;
-    height: 100vh;
-    
 
-}
-#back{
+#main {
     width: 100%;
     height: 100vh;
-   
-    
+    position: relative;
+    background-color: #000;
 }
-#back img{
+
+
+#back {
+    width: 100%;
+    height: 100vh;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+}
+
+#back img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    position: absolute; /* બધા ફોટા એકની ઉપર એક ગોઠવાશે */
+    top: 0;
+    left: 0;
+    opacity: 0; /* શરૂઆતમાં બધા હાઇડ રહેશે */
+    transition: opacity 0.5s ease;
 }
-#top{
+
+/* ફક્ત પહેલો ફોટો શરૂઆતમાં દેખાશે */
+#back img:nth-child(1) {
+    opacity: 1;
+}
+
+#top {
     pointer-events: none;
     position: absolute;
-    top:0;
+    top: 0;
     left: 0;
     width: 100%;
     height: 100vh;
-    
+    z-index: 2;
 }
-#workingarea{
+
+#workingarea {
     position: relative;
     width: 100%;
     max-width: 88%;
-    border:2px solid green; /*boder cut kora ufte project*/
     height: 100vh;
     margin: 0 auto;
-   
 }
-#nav{
+
+#nav {
     display: flex;
     justify-content: space-between;
     align-items: center;
-
     width: 100%;
-    padding:40px 0;
+    padding: 40px 0;
 }
-#nav img{
-   height: 60px;
-   background: none;
+
+#nav img {
+    height: 60px;
 }
-#nleft, #nright{
+
+#nleft, #nright {
     display: flex;
     align-items: center;
-    gap:60px;
+    gap: 60px;
 }
-#nav a{
+
+#nav a {
     pointer-events: all;
-    color:#fff;
+    color: #fff;
     text-decoration: none;
     text-transform: uppercase;
-    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
     font-weight: 500;
     font-size: 13px;
 }
-#hero{
+
+#hero {
     position: absolute;
-    top:50%;
+    top: 55%;
     left: 0;
-    transform: translate(0% , -50%);
+    transform: translateY(-50%);
     display: flex;
     width: 100%;
     justify-content: space-between;
 }
-#heroleft{
+
+#heroleft {
     min-width: 50%;
-   
 }
-#heroleft .elem{
+
+#heroleft .elem {
+    position: relative;
     height: 9vw;
     overflow: hidden;
-    
-    
 }
-#heroleft .elem h1{
-    line-height: .9;
-    font-family: "kajiro";
+
+#heroleft .elem h1 {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    line-height: 0.9;
+    font-family: "kajiro", sans-serif;
     color: #fff;
     font-weight: 100;
-    font-size: 11vw;
-    border:none;
+    font-size: 8.5vw;
+    text-transform: uppercase;
 }
-#heroleft button{
+
+/* પહેલું h1 શરૂઆતમાં દેખાશે */
+#heroleft .elem h1:nth-child(1) {
+    top: 0%;
+}
+
+#heroleft button {
     pointer-events: all;
-    padding:5px 14px;
-    font-size: 2.3vw;
-    border:none;
-    font-family: "kajiro";
-
+    margin-top: 20px;
+    padding: 8px 24px;
+    font-size: 2vw;
+    border: none;
+    font-family: "kajiro", sans-serif;
+    cursor: pointer;
+    background-color: #fff;
+    color: #000;
+    transition: all 0.3s ease;
 }
-button:hover{
+
+#heroleft button:hover {
     background-color: #00bd00;
-    color: rgb(182, 69, 69);
-    transition: .3s;
+    color: #fff;
 }
 
-#heroright{
+#heroright {
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: flex-end;
     width: 25%;
-    color:#fff;
-    
-
+    color: #fff;
 }
-#heroright p{
-  
+
+#heroright p {
     font-size: 14px;
     font-weight: 300;
     text-align: right;
-    border:none
 }
-#heroright #imagediv{
-    margin-bottom: 80px;
+
+#heroright #imagediv {
+    margin-bottom: 40px;
     margin-top: 24px;
-    width: 80%;
+    width: 100%;
     height: 200px;
-    background-image:url(classikgirlslook.jpg);
+    background-image: url('classikgirlslook.jpg');
     background-size: cover;
     background-position: center;
-
 }
-#heroright p:nth-child(3){
+
+#heroright p:nth-child(3) {
     margin-bottom: 34px;
 }
